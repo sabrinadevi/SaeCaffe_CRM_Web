@@ -40,9 +40,13 @@ Open `http://127.0.0.1:8000/login`.
 
 Do **not** use `php artisan migrate:fresh` on a database that already contains useful data.
 
-## WhatsApp OTP
+## Email OTP
 
-The included local adapter uses `WHATSAPP_MODE=log`, so no real WhatsApp credentials are required to test the registration flow. The OTP is written to the Laravel log and shown on the OTP page only in local environment.
+The system uses Email-based One-Time Password (OTP) verification for customer registration and password recovery.
+
+OTP codes are sent through email using Laravel Mail with SMTP configuration. Each OTP code is valid for 5 minutes and can only be used once.
+
+Make sure the email configuration is properly set in the `.env` file before running the application.
 
 A production WhatsApp Business/Meta adapter should replace `App\Services\WhatsAppService` once the merchant's provider credentials and approved templates are available.
 
